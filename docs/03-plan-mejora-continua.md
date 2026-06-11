@@ -1,24 +1,22 @@
-# 03 - Plan de mejora continua
+03 - Plan de mejora continua
 
-La mejora continua significa reconocer que un proyecto puede funcionar, pero aun puede crecer, optimizarse o adaptarse mejor a los usuarios.
+La mejora continua significa reconocer que un proyecto puede funcionar, pero aún puede crecer, optimizarse o adaptarse mejor a los usuarios.
 
-## Mejoras propuestas
+03 - Plan de mejora continua
+La mejora continua significa reconocer que un proyecto puede funcionar, pero aún puede crecer, optimizarse o adaptarse mejor a los usuarios.
 
-| Mejora propuesta | Problema que resuelve | Prioridad | Como se implementaria | Evidencia o justificacion |
-|---|---|---|---|---|
-| | | Alta / Media / Baja | | |
-| | | Alta / Media / Baja | | |
-| | | Alta / Media / Baja | | |
-| | | Alta / Media / Baja | | |
-| | | Alta / Media / Baja | | |
+Mejora prioritaria
+La mejora prioritaria es la autenticación de usuarios.
+Es fundamental porque garantiza que solo personas autorizadas puedan registrar visitantes, mejoras o modificar el estado final. Esto protege la información y da credibilidad al sistema.
 
-## Mejora prioritaria
+Mejora avanzada
+Una mejora avanzada sería la migración a Firebase o Supabase.
+Esto permitiría:
 
-Selecciona una mejora y explica por que deberia implementarse primero.
+Autenticación integrada.
 
+Base de datos en la nube con sincronización en tiempo real.
 
-## Mejora avanzada
+Escalabilidad sin necesidad de configurar servidores locales.
 
-Propone una mejora de mayor nivel, como autenticacion, migracion a Firebase/Supabase, exportacion de reportes o panel administrativo.
-
-
+Exportación de reportes y panel administrativo accesible desde cualquier dispositivo.

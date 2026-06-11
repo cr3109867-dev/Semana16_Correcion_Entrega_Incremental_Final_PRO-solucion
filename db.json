@@ -1,90 +1,91 @@
 {
-  "visitantes": [
-    {
-      "id": "v001",
-      "nombre": "Ana Martinez",
-      "correo": "ana@example.com",
-      "telefono": "3001234567",
-      "interes": "Productos agricolas",
-      "comentario": "Desea conocer el catalogo de la feria.",
-      "creadoEn": "2026-06-01T09:00:00.000Z"
-    },
-    {
-      "id": "v002",
-      "nombre": "Luis Gomez",
-      "correo": "luis@example.com",
-      "telefono": "3119876543",
-      "interes": "Talleres comunitarios",
-      "comentario": "Pregunta por horarios de capacitacion.",
-      "creadoEn": "2026-06-01T10:00:00.000Z"
-    }
-  ],
-  "mejoras": [
-    {
-      "id": "m001",
-      "titulo": "Mejorar accesibilidad de formularios",
-      "problema": "Algunos campos necesitan ayudas mas claras para el usuario.",
-      "prioridad": "Alta",
-      "implementacion": "Agregar textos de ayuda, labels y mensajes de error especificos.",
-      "estado": "Pendiente",
-      "creadoEn": "2026-06-01T11:00:00.000Z"
-    },
-    {
-      "id": "m002",
-      "titulo": "Exportar registros",
-      "problema": "La comunidad podria necesitar descargar los registros en un archivo.",
-      "prioridad": "Media",
-      "implementacion": "Crear un boton para descargar CSV o PDF.",
-      "estado": "En analisis",
-      "creadoEn": "2026-06-01T11:10:00.000Z"
-    }
-  ],
-  "checklist": [
-    { "id": "c001", "requisito": "El proyecto ejecuta con npm run start", "cumple": false, "evidencia": "" },
-    { "id": "c002", "requisito": "JSON Server funciona en http://localhost:3001", "cumple": false, "evidencia": "" },
-    { "id": "c003", "requisito": "El formulario valida datos antes de guardar", "cumple": false, "evidencia": "" },
-    { "id": "c004", "requisito": "Los registros se guardan en db.json", "cumple": false, "evidencia": "" },
-    { "id": "c005", "requisito": "La consola no muestra errores criticos", "cumple": false, "evidencia": "" },
-    { "id": "c006", "requisito": "El sitio se adapta a vista movil", "cumple": false, "evidencia": "" },
-    { "id": "c007", "requisito": "La exposicion tiene guion y decisiones tecnicas", "cumple": false, "evidencia": "" },
-    { "id": "c008", "requisito": "El plan de mejora continua esta diligenciado", "cumple": false, "evidencia": "" }
-  ],
-  "decisiones": [
-    {
-      "id": "d001",
-      "decision": "Usar JSON Server",
-      "justificacion": "Permite simular una base de datos local sin construir un backend completo.",
-      "beneficio": "Facilita practicar operaciones de registro, consulta y eliminacion de datos.",
-      "creadoEn": "2026-06-01T12:00:00.000Z"
-    }
-  ],
-  "entregaFinal": [
-    {
-      "id": "e001",
-      "version": "1.0 final",
-      "estado": "En revision",
-      "responsable": "Nombre del estudiante o equipo",
-      "observaciones": "Completar checklist, evidencias y guion antes de entregar.",
-      "actualizadoEn": "2026-06-01T12:30:00.000Z"
-    }
-  ],
-  "bugs": [
-    {
-      "id": "b001",
-      "titulo": "Validacion de telefono incompleta",
-      "prioridad": "Media",
-      "estado": "Pendiente",
-      "archivo": "src/js/validaciones.js",
-      "correccion": "Ajustar la regla para exigir exactamente 10 digitos en contexto colombiano.",
-      "evidencia": "Tomar captura antes y despues de corregir.",
-      "creadoEn": "2026-06-01T13:00:00.000Z"
-    }
-  ],
-  "preguntasDefensa": [
-    { "id": "p001", "pregunta": "Que problema resuelve tu proyecto web?" },
-    { "id": "p002", "pregunta": "Por que usaste JSON Server en lugar de una base real?" },
-    { "id": "p003", "pregunta": "Que evidencia demuestra que el proyecto funciona?" },
-    { "id": "p004", "pregunta": "Que mejora implementarias en una siguiente version?" },
-    { "id": "p005", "pregunta": "Que decision tecnica fue la mas importante y por que?" }
-  ]
+    "visitantes": [{
+            "id": "v001",
+            "nombre": "Ana Martinez",
+            "correo": "ana@example.com",
+            "telefono": "3001234567",
+            "interes": "Productos agrícolas",
+            "comentario": "Desea conocer el catálogo de la feria.",
+            "creadoEn": "2026-06-01T09:00:00.000Z"
+        },
+        {
+            "id": "v002",
+            "nombre": "Luis Gomez",
+            "correo": "luis@example.com",
+            "telefono": "3119876543",
+            "interes": "Talleres comunitarios",
+            "comentario": "Pregunta por horarios de capacitación.",
+            "creadoEn": "2026-06-01T10:00:00.000Z"
+        },
+        {
+            "id": "TeL08l-YlVc",
+            "nombre": "laura martinez",
+            "correo": "laura@gmail.com",
+            "telefono": "3257321295",
+            "interes": "Productos agrícolas",
+            "comentario": "agricola agricola agricola",
+            "creadoEn": "2026-06-11T00:10:35.978Z"
+        }
+    ],
+    "mejoras": [{
+            "id": "m001",
+            "titulo": "Mejorar accesibilidad de formularios",
+            "problema": "Algunos campos necesitan ayudas más claras para el usuario.",
+            "prioridad": "Alta",
+            "implementacion": "Agregar textos de ayuda, labels y mensajes de error específicos.",
+            "estado": "Pendiente",
+            "creadoEn": "2026-06-01T11:00:00.000Z"
+        },
+        {
+            "id": "m002",
+            "titulo": "Exportar registros",
+            "problema": "La comunidad podría necesitar descargar los registros en un archivo.",
+            "prioridad": "Media",
+            "implementacion": "Crear un botón para descargar CSV o PDF.",
+            "estado": "En análisis",
+            "creadoEn": "2026-06-01T11:10:00.000Z"
+        }
+    ],
+    "checklist": [
+        { "id": "c001", "requisito": "El proyecto ejecuta con npm run start", "cumple": false, "evidencia": "" },
+        { "id": "c002", "requisito": "JSON Server funciona en http://localhost:3001", "cumple": false, "evidencia": "" },
+        { "id": "c003", "requisito": "El formulario valida datos antes de guardar", "cumple": false, "evidencia": "" },
+        { "id": "c004", "requisito": "Los registros se guardan en db.json", "cumple": false, "evidencia": "" },
+        { "id": "c005", "requisito": "La consola no muestra errores críticos", "cumple": false, "evidencia": "" },
+        { "id": "c006", "requisito": "El sitio se adapta a vista móvil", "cumple": false, "evidencia": "" },
+        { "id": "c007", "requisito": "La exposición tiene guion y decisiones técnicas", "cumple": false, "evidencia": "" },
+        { "id": "c008", "requisito": "El plan de mejora continua está diligenciado", "cumple": false, "evidencia": "" }
+    ],
+    "decisiones": [{
+        "id": "d001",
+        "decision": "Usar JSON Server",
+        "justificacion": "Permite simular una base de datos local sin construir un backend completo.",
+        "beneficio": "Facilita practicar operaciones de registro, consulta y eliminación de datos.",
+        "creadoEn": "2026-06-01T12:00:00.000Z"
+    }],
+    "entregaFinal": [{
+        "id": "e001",
+        "version": "1.0 final",
+        "estado": "En revisión",
+        "responsable": "Nombre del estudiante o equipo",
+        "observaciones": "Completar checklist, evidencias y guion antes de entregar.",
+        "actualizadoEn": "2026-06-01T12:30:00.000Z"
+    }],
+    "bugs": [{
+        "id": "b001",
+        "titulo": "Validación de teléfono incompleta",
+        "prioridad": "Media",
+        "estado": "Pendiente",
+        "archivo": "src/js/validaciones.js",
+        "correccion": "Ajustar la regla para exigir exactamente 10 dígitos en contexto colombiano.",
+        "evidencia": "Tomar captura antes y después de corregir.",
+        "creadoEn": "2026-06-01T13:00:00.000Z"
+    }],
+    "preguntasDefensa": [
+        { "id": "p001", "pregunta": "¿Qué problema resuelve tu proyecto web?" },
+        { "id": "p002", "pregunta": "¿Por qué usaste JSON Server en lugar de una base real?" },
+        { "id": "p003", "pregunta": "¿Qué evidencia demuestra que el proyecto funciona?" },
+        { "id": "p004", "pregunta": "¿Qué mejora implementarías en una siguiente versión?" },
+        { "id": "p005", "pregunta": "¿Qué decisión técnica fue la más importante y por qué?" }
+    ]
 }

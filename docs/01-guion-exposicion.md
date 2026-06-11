@@ -1,80 +1,87 @@
-# 01 - Guion de exposicion final
+Guion de Exposición Final
+1. Saludo e introducción
+“Buenos días/tardes, mi nombre es Cristian Ramírez y hoy les voy a presentar el proyecto Feria Rural Digital, una aplicación web desarrollada como entrega incremental final. El objetivo es mostrar cómo se integran tecnologías modernas para resolver necesidades reales.”
 
-Completa este guion antes de presentar. La exposicion debe ser clara, ordenada y demostrativa.
+2. Nombre del proyecto
+Feria Rural Digital – Plataforma de gestión de visitantes y mejoras
 
-## 1. Saludo e introduccion
+3. Problema o necesidad que resuelve
+El proyecto se creó para digitalizar el registro de visitantes y propuestas de mejora en ferias rurales o eventos comunitarios. Antes todo se hacía en papel, lo que generaba pérdida de información y dificultad para consolidar reportes.
 
-Escribe como iniciaras la exposicion.
+4. Público objetivo
+Está pensado para:
 
+Organizadores de ferias rurales.
 
-## 2. Nombre del proyecto
+Instituciones educativas que realizan proyectos comunitarios.
 
+Personas que necesitan registrar visitantes y mejoras de manera sencilla.
 
-## 3. Problema o necesidad que resuelve
-
-Explica por que se creo el proyecto.
-
-
-## 4. Publico objetivo
-
-Para quien esta pensado el proyecto?
-
-
-## 5. Tecnologias utilizadas
-
-Explica que usaste y para que.
-
-| Tecnologia | Uso en el proyecto |
-|---|---|
-| HTML | |
-| CSS | |
-| JavaScript | |
-| Vite | |
-| JSON Server | |
-| Bootstrap | |
-| SweetAlert2 | |
-| Chart.js | |
-| jsPDF/html2canvas | |
-
-## 6. Demostracion funcional
-
-Indica que partes mostraras durante la demo.
-
-- [ ] Inicio del sitio
-- [ ] Formulario
-- [ ] Tabla de registros
-- [ ] JSON Server
-- [ ] Dashboard
-- [ ] Checklist final
-- [ ] Decisiones tecnicas
-- [ ] Mejora continua
-- [ ] Informe final PDF
-
-## 7. Pruebas realizadas
-
-Resume las pruebas mas importantes.
+5. Tecnologías utilizadas
+Tecnología	Uso en el proyecto
+HTML	Estructura de las páginas y formularios.
+CSS	Estilos visuales y diseño responsivo.
+JavaScript	Lógica principal, validaciones y conexión con JSON Server.
+Vite	Entorno de desarrollo rápido y modular.
+JSON Server	Simulación de base de datos para CRUD.
+Bootstrap	Componentes visuales y diseño adaptable.
+SweetAlert2	Alertas y confirmaciones interactivas.
+Chart.js	Gráficos en el dashboard para métricas.
+jsPDF/html2canvas	Exportación de reportes en PDF.
 
 
-## 8. Errores o retos corregidos
+6. Demostración funcional
+Durante la demo mostrarás:
 
-Describe que corregiste y como lo comprobaste.
+[x] Inicio del sitio
 
+[x] Formulario de visitantes
 
-## 9. Decisiones tecnicas que vas a defender
+[x] Tabla de registros
 
-Elige minimo tres.
+[x] JSON Server funcionando
 
-1.
-2.
-3.
+[x] Dashboard con gráficos
 
-## 10. Plan de mejora continua
+[x] Checklist final
 
-Explica que podria mejorar en una siguiente version.
+[x] Decisiones técnicas
 
+[x] Mejora continua
 
-## 11. Cierre
+[x] Informe final exportado en PDF
 
-Escribe una conclusion breve sobre lo aprendido.
+7. Pruebas realizadas
+Validación de formularios (nombre ≥ 2 palabras, teléfono = 10 dígitos, comentario ≥ 20 caracteres).
 
+Exportación correcta de Excel y PDF.
 
+CRUD completo en JSON Server (crear, leer, actualizar, eliminar).
+
+Dashboard actualizado en tiempo real.
+
+8. Errores o retos corregidos
+Error con ?.value corregido usando la alternativa clásica (el ? el.value : "").
+
+Problemas de conexión con JSON Server solucionados ajustando endpoints.
+
+Ajustes en validaciones para evitar datos incompletos.
+
+9. Decisiones técnicas que vas a defender
+Uso de JSON Server como backend simulado para pruebas rápidas.
+
+Modularización del código en archivos separados (visitantes.js, mejoras.js, entregaFinal.js).
+
+Implementación de exportación en PDF y Excel para entregar informes profesionales.
+
+10. Plan de mejora continua
+Integrar autenticación de usuarios.
+
+Conectar con una base de datos real (MySQL o MongoDB).
+
+Mejorar interfaz con más componentes de Bootstrap.
+
+Añadir reportes avanzados con filtros y gráficos dinámicos.
+
+11. Cierre
+“Con este proyecto aprendí a integrar tecnologías modernas, aplicar validaciones, simular bases de datos y generar informes profesionales. La experiencia me permitió mejorar mis habilidades en desarrollo web y documentación técnica. Muchas gracias.”

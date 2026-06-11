@@ -1,56 +1,77 @@
-import { jsPDF } from 'jspdf';
-import html2canvas from 'html2canvas';
 import { ENDPOINTS } from './config.js';
 import { obtenerDatos } from './api.js';
 import { escaparHtml } from './utils.js';
+import { jsPDF } from 'jspdf';
+import html2canvas from 'html2canvas';
 
 export async function actualizarResumenInforme() {
-  const contenedor = document.getElementById('resumenInforme');
-  if (!contenedor) return;
+    const contenedor = document.getElementById('resumenInforme');
+    if (!contenedor) return;
 
-  try {
-    const [visitantes, mejoras, checklist, decisiones, entrega] = await Promise.all([
-      obtenerDatos(ENDPOINTS.visitantes),
-      obtenerDatos(ENDPOINTS.mejoras),
-      obtenerDatos(ENDPOINTS.checklist),
-      obtenerDatos(ENDPOINTS.decisiones),
-      obtenerDatos(ENDPOINTS.entregaFinal)
-    ]);
+    try {
+        const [visitantes, mejoras, decisiones, checklist] = await Promise.all([
+            obtenerDatos(ENDPOINTS.visitantes),
+            obtenerDatos(ENDPOINTS.mejoras),
+            obtenerDatos(ENDPOINTS.decisiones),
+            obtenerDatos(ENDPOINTS.checklist)
+        ]);
 
-    const cumplidos = checklist.filter((item) => item.cumple).length;
-    const estado = entrega[0] || {};
+        const cumplidos = checklist.filter((c) => c.cumple).length;
+        const porcentajeChecklist = checklist.length > 0 ? Math.round((cumplidos / checklist.length) * 100) : 0;
 
-    contenedor.innerHTML = `
-      <div class="col-md-4"><div class="p-3 rounded-4 metric-card"><strong>Version</strong><p class="mb-0">${escaparHtml(estado.version || 'Sin definir')}</p></div></div>
-      <div class="col-md-4"><div class="p-3 rounded-4 metric-card"><strong>Estado</strong><p class="mb-0">${escaparHtml(estado.estado || 'Sin definir')}</p></div></div>
-      <div class="col-md-4"><div class="p-3 rounded-4 metric-card"><strong>Responsable</strong><p class="mb-0">${escaparHtml(estado.responsable || 'Sin definir')}</p></div></div>
-      <div class="col-md-3"><div class="p-3 rounded-4 bg-light"><strong>Visitantes</strong><p class="fs-4 mb-0">${visitantes.length}</p></div></div>
-      <div class="col-md-3"><div class="p-3 rounded-4 bg-light"><strong>Mejoras</strong><p class="fs-4 mb-0">${mejoras.length}</p></div></div>
-      <div class="col-md-3"><div class="p-3 rounded-4 bg-light"><strong>Checklist</strong><p class="fs-4 mb-0">${cumplidos}/${checklist.length}</p></div></div>
-      <div class="col-md-3"><div class="p-3 rounded-4 bg-light"><strong>Decisiones</strong><p class="fs-4 mb-0">${decisiones.length}</p></div></div>
-      <div class="col-12"><div class="p-3 rounded-4 border"><strong>Observaciones:</strong><p class="mb-0">${escaparHtml(estado.observaciones || 'Completa el estado de entrega final.')}</p></div></div>
+        contenedor.innerHTML = `
+      <h3 class="h5 fw-bold mb-3">Resumen del Informe</h3>
+      <ul class="list-group">
+        <li class="list-group-item">Total visitantes: ${visitantes.length}</li>
+        <li class="list-group-item">Total mejoras: ${mejoras.length}</li>
+        <li class="list-group-item">Decisiones técnicas: ${decisiones.length}</li>
+        <li class="list-group-item">Checklist cumplido: ${porcentajeChecklist}%</li>
+      </ul>
     `;
-  } catch (error) {
-    console.error(error);
-    contenedor.innerHTML = '<p class="text-danger">No se pudo cargar el resumen del informe.</p>';
-  }
+    } catch (error) {
+        console.error('Error actualizando resumen informe', error);
+        contenedor.innerHTML = '<p class="text-danger">No se pudo generar el resumen del informe.</p>';
+    }
 }
 
 export function inicializarGeneradorPdf() {
-  const boton = document.getElementById('btnGenerarPdf');
-  if (!boton) return;
+    const boton = document.getElementById('btnGenerarPdf');
+    if (!boton) return;
 
-  boton.addEventListener('click', async () => {
-    const area = document.getElementById('informeFinal');
-    if (!area) return;
+    boton.addEventListener('click', async() => {
+        try {
+            const doc = new jsPDF();
 
-    const canvas = await html2canvas(area, { scale: 2 });
-    const imagen = canvas.toDataURL('image/png');
-    const pdf = new jsPDF('p', 'mm', 'a4');
-    const ancho = 190;
-    const alto = (canvas.height * ancho) / canvas.width;
-    pdf.text('Informe final - Proyecto web Semana 16', 10, 10);
-    pdf.addImage(imagen, 'PNG', 10, 18, ancho, Math.min(alto, 260));
-    pdf.save('informe-final-semana16.pdf');
-  });
+            // Logo en encabezado
+            const logo = document.getElementById('logoProyecto');
+            if (logo) {
+                const canvasLogo = await html2canvas(logo);
+                const imgData = canvasLogo.toDataURL('image/png');
+                doc.addImage(imgData, 'PNG', 10, 10, 30, 30);
+            }
+
+            doc.setFontSize(16);
+            doc.text('Informe Final del Proyecto', 50, 20);
+
+            const resumen = document.getElementById('resumenInforme');
+            if (resumen) {
+                const canvas = await html2canvas(resumen);
+                const imgData = canvas.toDataURL('image/png');
+                doc.addImage(imgData, 'PNG', 10, 50, 180, 100);
+            }
+
+            // Numeración de páginas
+            const totalPages = doc.internal.getNumberOfPages();
+            for (let i = 1; i <= totalPages; i++) {
+                doc.setPage(i);
+                doc.setFontSize(10);
+                doc.text(`Página ${i} de ${totalPages}`, 180, 290);
+            }
+
+            doc.save('informe-final.pdf');
+        } catch (error) {
+            console.error(error);
+            alert('No se pudo generar el PDF. Revisa la consola.');
+        }
+    });
 }

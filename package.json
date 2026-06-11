@@ -15,10 +15,11 @@
     "@vitejs/plugin-basic-ssl": "latest",
     "bootstrap": "latest",
     "bootstrap-icons": "latest",
-    "chart.js": "latest",
+    "chart.js": "^4.5.1",
     "html2canvas": "latest",
-    "jspdf": "latest",
-    "sweetalert2": "latest"
+    "jspdf": "^4.2.1",
+    "sweetalert2": "^11.26.25",
+    "xlsx": "^0.18.5"
   },
   "devDependencies": {
     "concurrently": "latest",

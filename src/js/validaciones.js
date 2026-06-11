@@ -1,65 +1,64 @@
 import { limpiarTexto } from './utils.js';
 
 function limpiarErrores(campos) {
-  campos.forEach((campo) => {
-    const input = document.getElementById(campo.input);
-    const error = document.getElementById(campo.error);
-    if (input) input.classList.remove('is-invalid');
-    if (error) error.textContent = '';
-  });
+    campos.forEach((campo) => {
+        const input = document.getElementById(campo.input);
+        const error = document.getElementById(campo.error);
+        if (input) input.classList.remove('is-invalid');
+        if (error) error.textContent = '';
+    });
 }
 
 function marcarError(inputId, errorId, mensaje) {
-  const input = document.getElementById(inputId);
-  const error = document.getElementById(errorId);
-  if (input) input.classList.add('is-invalid');
-  if (error) error.textContent = mensaje;
+    const input = document.getElementById(inputId);
+    const error = document.getElementById(errorId);
+    if (input) input.classList.add('is-invalid');
+    if (error) error.textContent = mensaje;
 }
 
 export function validarVisitante(data) {
-  const campos = [
-    { input: 'nombre', error: 'errorNombre' },
-    { input: 'correo', error: 'errorCorreo' },
-    { input: 'telefono', error: 'errorTelefono' },
-    { input: 'interes', error: 'errorInteres' },
-    { input: 'comentario', error: 'errorComentario' }
-  ];
-  limpiarErrores(campos);
+    const campos = [
+        { input: 'nombre', error: 'errorNombre' },
+        { input: 'correo', error: 'errorCorreo' },
+        { input: 'telefono', error: 'errorTelefono' },
+        { input: 'interes', error: 'errorInteres' },
+        { input: 'comentario', error: 'errorComentario' }
+    ];
+    limpiarErrores(campos);
 
-  const errores = [];
-  if (limpiarTexto(data.nombre).length < 3) {
-    errores.push('El nombre debe tener al menos 3 caracteres.');
-    marcarError('nombre', 'errorNombre', 'Escribe un nombre mas completo.');
-  }
+    const errores = [];
+    // Nombre completo: al menos dos palabras
+    if (!/^\w+\s+\w+/.test(limpiarTexto(data.nombre))) {
+        errores.push('El nombre debe incluir nombre y apellido.');
+        marcarError('nombre', 'errorNombre', 'Escribe nombre completo.');
+    }
 
-  const correoValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(limpiarTexto(data.correo));
-  if (!correoValido) {
-    errores.push('El correo no tiene un formato valido.');
-    marcarError('correo', 'errorCorreo', 'Escribe un correo valido.');
-  }
+    const correoValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(limpiarTexto(data.correo));
+    if (!correoValido) {
+        errores.push('El correo no tiene un formato válido.');
+        marcarError('correo', 'errorCorreo', 'Escribe un correo válido.');
+    }
 
-  // TODO ESTUDIANTE:
-  // Esta validacion esta en nivel basico. Mejora la regla para exigir exactamente 10 digitos.
-  // Pista: puedes usar /^\d{10}$/ y documentar la mejora en docs/05-informe-incremento.md.
-  const telefono = limpiarTexto(data.telefono).replace(/\D/g, '');
-  if (telefono.length < 7) {
-    errores.push('El telefono debe tener al menos 7 digitos.');
-    marcarError('telefono', 'errorTelefono', 'El telefono esta incompleto. Reto: exige 10 digitos.');
-  }
+    // Teléfono: exactamente 10 dígitos
+    const telefonoValido = /^\d{10}$/.test(limpiarTexto(data.telefono));
+    if (!telefonoValido) {
+        errores.push('El teléfono debe tener exactamente 10 dígitos.');
+        marcarError('telefono', 'errorTelefono', 'El teléfono debe tener 10 dígitos.');
+    }
 
-  if (!limpiarTexto(data.interes)) {
-    errores.push('Debes seleccionar un interes.');
-    marcarError('interes', 'errorInteres', 'Selecciona una opcion.');
-  }
+    if (!limpiarTexto(data.interes)) {
+        errores.push('Debes seleccionar un interés.');
+        marcarError('interes', 'errorInteres', 'Selecciona una opción.');
+    }
 
-  if (limpiarTexto(data.comentario).length < 10) {
-    errores.push('El comentario debe tener al menos 10 caracteres.');
-    marcarError('comentario', 'errorComentario', 'Explica mejor el interes del visitante.');
-  }
+    if (limpiarTexto(data.comentario).length < 20) {
+        errores.push('El comentario debe tener al menos 20 caracteres.');
+        marcarError('comentario', 'errorComentario', 'Explica mejor el interés del visitante.');
+    }
 
-  return { ok: errores.length === 0, errores };
+    return { ok: errores.length === 0, errores };
 }
 
 export function validarTextoObligatorio(valor, minimo = 4) {
-  return limpiarTexto(valor).length >= minimo;
+    return limpiarTexto(valor).length >= minimo;
 }

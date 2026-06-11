@@ -1,30 +1,33 @@
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
-import '../css/styles.css';
 
-import { actualizarDashboard } from './dashboard.js';
+import { inicializarFormularioVisitantes, cargarVisitantes } from './visitantes.js';
+import { inicializarMejoras, cargarMejoras } from './mejoras.js';
 import { inicializarEntregaFinal } from './entregaFinal.js';
+import { inicializarDecisiones } from './decisiones.js';
+import { actualizarDashboard } from './dashboard.js';
 import { cargarPreguntasDefensa } from './exposicion.js';
 import { actualizarResumenInforme, inicializarGeneradorPdf } from './informePdf.js';
-import { cargarMejoras, inicializarMejoras } from './mejoras.js';
-import { cargarVisitantes, inicializarFormularioVisitantes } from './visitantes.js';
 
 async function iniciarAplicacion() {
-  inicializarFormularioVisitantes();
-  inicializarMejoras();
-  inicializarGeneradorPdf();
+    // Inicializaciones
+    inicializarFormularioVisitantes();
+    inicializarMejoras();
+    inicializarGeneradorPdf();
+    inicializarEntregaFinal();
+    inicializarDecisiones();
 
-  await cargarVisitantes();
-  await cargarMejoras();
-  await inicializarEntregaFinal();
-  await cargarPreguntasDefensa();
-  await actualizarDashboard();
-  await actualizarResumenInforme();
+    // Cargas asincrónicas
+    await cargarVisitantes();
+    await cargarMejoras();
+    await cargarPreguntasDefensa();
+    await actualizarDashboard();
+    await actualizarResumenInforme();
 
-  console.info('Proyecto Semana 16 listo. Revisa TODO ESTUDIANTE en el codigo y completa documentos en /docs.');
+    console.info('Proyecto Semana 16 listo. Revisa TODO ESTUDIANTE en el código y completa documentos en /docs.');
 }
 
 iniciarAplicacion().catch((error) => {
-  console.error('Error iniciando la aplicacion:', error);
+    console.error('Error iniciando la aplicación:', error);
 });
